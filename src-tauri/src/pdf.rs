@@ -20,8 +20,12 @@ const RENDER_TIMEOUT: Duration = Duration::from_secs(120);
  */
 fn resources_dir(app: &AppHandle) -> PathBuf {
     if let Ok(dir) = app.path().resource_dir() {
-        if dir.join("pdf-render.cjs").exists() {
-            return dir;
+        // Según la versión del bundler, `resources` aterriza en la raíz del
+        // resource_dir o dentro de `resources/`.
+        for candidate in [dir.join("resources"), dir] {
+            if candidate.join("pdf-render.cjs").exists() {
+                return candidate;
+            }
         }
     }
     PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("resources")
