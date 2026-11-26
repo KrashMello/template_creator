@@ -1,5 +1,6 @@
 mod pdf;
 mod sql;
+mod template;
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
@@ -19,7 +20,7 @@ pub fn run() {
             }
             Ok(())
         })
-        .invoke_handler(tauri::generate_handler![pdf::export_pdf, sql::run_sql])
+        .invoke_handler(tauri::generate_handler![pdf::export_pdf, sql::run_sql, template::save_template, template::load_template])
         .run(tauri::generate_context!())
         .expect("error while building tauri application");
 }
