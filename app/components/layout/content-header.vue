@@ -58,6 +58,29 @@
       >
         {{ exporting ? t('editor.toolbar.exporting') : t('editor.toolbar.export') }}
       </UButton>
+
+      <UButton
+        icon="i-lucide-save"
+        color="neutral"
+        variant="ghost"
+        size="sm"
+        :title="t('editor.template.saveTemplate')"
+        :disabled="savingTemplate"
+        @click="$emit('save-template')"
+      >
+        {{ savingTemplate ? t('editor.template.saving') : t('editor.template.saveTemplate') }}
+      </UButton>
+      <UButton
+        icon="i-lucide-folder-open"
+        color="neutral"
+        variant="ghost"
+        size="sm"
+        :title="t('editor.template.loadTemplate')"
+        :disabled="loadingTemplate"
+        @click="$emit('load-template')"
+      >
+        {{ loadingTemplate ? t('editor.template.loading') : t('editor.template.loadTemplate') }}
+      </UButton>
     </div>
   </div>
 </template>
@@ -70,9 +93,11 @@ const { t } = useI18n();
 defineProps<{
   view: number;
   exporting?: boolean;
+  savingTemplate?: boolean;
+  loadingTemplate?: boolean;
 }>();
 
-defineEmits(["select", "export"]);
+defineEmits(["select", "export", "save-template", "load-template"]);
 
 const store = templateStore();
 

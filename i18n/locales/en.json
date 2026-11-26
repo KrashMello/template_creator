@@ -248,6 +248,17 @@
       "badPath": "Response path not found: {path}",
       "cors": "The API blocked the request (CORS). Check the URL in the browser or use an API that allows this origin.",
       "hint": "The map turns the response into the document data. Text = source path, array = fixed value, from/select = table rows. Empty map = use the response as is."
+    },
+    "template": {
+      "saveTemplate": "Save template",
+      "loadTemplate": "Load template",
+      "saving": "Saving…",
+      "loading": "Loading…",
+      "saved": "Template saved to {path}",
+      "loaded": "Template loaded",
+      "confirmReplace": "Replace current content? Only the body can be undone.",
+      "errorSave": "Could not save template: {message}",
+      "errorLoad": "Could not load template: {message}"
     }
   }
 }

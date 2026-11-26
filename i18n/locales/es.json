@@ -248,6 +248,17 @@
       "badPath": "No existe la ruta en la respuesta: {path}",
       "cors": "La API bloqueó la petición (CORS). Prueba la URL en el navegador o usa una API que permita este origen.",
       "hint": "El mapeo convierte la respuesta en los datos del documento. Texto = ruta de origen, array = valor fijo, from/select = filas de tabla. Mapeo vacío = usar la respuesta tal cual."
+    },
+    "template": {
+      "saveTemplate": "Guardar plantilla",
+      "loadTemplate": "Cargar plantilla",
+      "saving": "Guardando…",
+      "loading": "Cargando…",
+      "saved": "Plantilla guardada en {path}",
+      "loaded": "Plantilla cargada",
+      "confirmReplace": "¿Reemplazar el contenido actual? Solo el cuerpo se puede deshacer.",
+      "errorSave": "No se pudo guardar la plantilla: {message}",
+      "errorLoad": "No se pudo cargar la plantilla: {message}"
     }
   }
 }

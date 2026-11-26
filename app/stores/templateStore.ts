@@ -214,6 +214,50 @@ export const templateStore = defineStore("template", {
       });
     },
 
+    /** Guarda la plantilla completa como JSON en un archivo elegido por el usuario. */
+    async saveTemplate(): Promise<string | null> {
+      const payload = {
+        style: this.cssCode,
+        page: this.page,
+        schema: this.schema,
+        header: this.header,
+        footer: this.footer,
+        data: this.data,
+      };
+      return invoke<string | null>("save_template", { payload });
+    },
+
+    /**
+     * Carga una plantilla desde un archivo JSON y la aplica al lienzo. Lanza un
+     * error si el archivo no es una plantilla válida.
+     */
+    async loadTemplate(): Promise<void> {
+      const content = await invoke<string | null>("load_template", {});
+      if (!content) return;
+
+      let doc: any;
+      try {
+        doc = JSON.parse(content);
+      } catch {
+        throw new Error("El archivo no es un JSON válido");
+      }
+      if (!doc || !doc.schema || !doc.header || !doc.footer) {
+        throw new Error("El archivo no contiene una plantilla válida");
+      }
+
+      this.schema = doc.schema;
+      this.header = doc.header;
+      this.footer = doc.footer;
+      this.data = doc.data ?? this.data;
+      this.cssCode = doc.cssCode ?? "";
+      if (doc.page) this.page = { ...this.page, ...doc.page };
+      this.clearSelectedElemen();
+      this.pushHistory();
+      this.setStyleElTexContent(doc.cssCode ?? "");
+      this.renderPreview();
+      this.updateSchemaDisplay();
+    },
+
     deleteElementById(id: string, type: "body" | "footer" | "header" = "body") {
       const root = this._getRoot(type);
       const path = findPathById(

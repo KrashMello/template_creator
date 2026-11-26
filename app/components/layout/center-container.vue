@@ -3,8 +3,12 @@
     <layout-content-header
       :view="selectedView"
       :exporting="exporting"
+      :saving-template="savingTemplate"
+      :loading-template="loadingTemplate"
       @select="selectView"
       @export="onExport"
+      @save-template="onSaveTemplate"
+      @load-template="onLoadTemplate"
     />
     <div class="flex-1 overflow-auto canvas-bg py-8 px-4" v-if="selectedView === 1">
       <div class="a4-page mx-auto bg-white rounded-sm shadow-xl overflow-hidden gap-2">
@@ -88,6 +92,8 @@ const previewHtmlHeader = computed(() => store.previewHtmlHeader);
 const schemaJson = computed(() => store.schemaJson);
 const selectedView = ref(1);
 const exporting = ref(false);
+const savingTemplate = ref(false);
+const loadingTemplate = ref(false);
 /** Modo de la pestaña Datos: formulario tipado o editor JSON. */
 const dataMode = ref("form");
 
@@ -154,6 +160,39 @@ async function onExport() {
     console.error("Error exportando PDF:", e);
   } finally {
     exporting.value = false;
+  }
+}
+
+async function onSaveTemplate() {
+  if (savingTemplate.value) return;
+  savingTemplate.value = true;
+  try {
+    const path = await store.saveTemplate();
+    if (path) {
+      window.alert(t('editor.template.saved', { path }));
+    }
+  } catch (e) {
+    window.alert(t('editor.template.errorSave', { message: String(e) }));
+    console.error("Error guardando plantilla:", e);
+  } finally {
+    savingTemplate.value = false;
+  }
+}
+
+async function onLoadTemplate() {
+  if (loadingTemplate.value) return;
+  if (store.schema.children.length > 0 && !window.confirm(t('editor.template.confirmReplace'))) {
+    return;
+  }
+  loadingTemplate.value = true;
+  try {
+    await store.loadTemplate();
+    window.alert(t('editor.template.loaded'));
+  } catch (e) {
+    window.alert(t('editor.template.errorLoad', { message: String(e) }));
+    console.error("Error cargando plantilla:", e);
+  } finally {
+    loadingTemplate.value = false;
   }
 }
 </script>
