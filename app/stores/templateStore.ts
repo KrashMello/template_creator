@@ -231,7 +231,7 @@ export const templateStore = defineStore("template", {
      * Carga una plantilla desde un archivo JSON y la aplica al lienzo. Lanza un
      * error si el archivo no es una plantilla válida.
      */
-    async loadTemplate(): Promise<void> {
+    async loadTemplateFromFile(): Promise<void> {
       const content = await invoke<string | null>("load_template", {});
       if (!content) return;
 
@@ -249,11 +249,11 @@ export const templateStore = defineStore("template", {
       this.header = doc.header;
       this.footer = doc.footer;
       this.data = doc.data ?? this.data;
-      this.cssCode = doc.cssCode ?? "";
+      this.cssCode = doc.style ?? doc.cssCode ?? "";
       if (doc.page) this.page = { ...this.page, ...doc.page };
       this.clearSelectedElemen();
       this.pushHistory();
-      this.setStyleElTexContent(doc.cssCode ?? "");
+      this.setStyleElTexContent(this.cssCode);
       this.renderPreview();
       this.updateSchemaDisplay();
     },

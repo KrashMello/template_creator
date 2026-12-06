@@ -186,7 +186,7 @@ async function onLoadTemplate() {
   }
   loadingTemplate.value = true;
   try {
-    await store.loadTemplate();
+    await store.loadTemplateFromFile();
     window.alert(t('editor.template.loaded'));
   } catch (e) {
     window.alert(t('editor.template.errorLoad', { message: String(e) }));
