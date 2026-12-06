@@ -36,6 +36,7 @@
     "@nuxtjs/i18n": "^10.6.0",
     "@pinia/nuxt": "^1.0.3",
     "@tauri-apps/api": "^2.12.4",
+    "esbuild": "^0.28.2",
     "handlebars": "^4.7.10",
     "pinia": "^4.1.0",
     "pinia-plugin-persistedstate": "^4.7.1"
