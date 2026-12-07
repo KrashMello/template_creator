@@ -110,7 +110,7 @@
       },
       "confirm": {
         "title": "¿Reemplazar el contenido?",
-        "message": "La plantilla sustituirá el cuerpo, la cabecera, el pie y los datos actuales. Solo el cuerpo se puede deshacer.",
+        "message": "La plantilla sustituirá el cuerpo, la cabecera, el pie y los datos actuales. Cuerpo, cabecera y pie se pueden deshacer.",
         "cancel": "Cancelar",
         "accept": "Cargar plantilla"
       }
@@ -256,7 +256,7 @@
       "loading": "Cargando…",
       "saved": "Plantilla guardada en {path}",
       "loaded": "Plantilla cargada",
-      "confirmReplace": "¿Reemplazar el contenido actual? Solo el cuerpo se puede deshacer.",
+      "confirmReplace": "¿Reemplazar el contenido actual? Cuerpo, cabecera y pie se pueden deshacer.",
       "errorSave": "No se pudo guardar la plantilla: {message}",
       "errorLoad": "No se pudo cargar la plantilla: {message}"
     }

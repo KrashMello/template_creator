@@ -83,7 +83,7 @@ export const templateStore = defineStore("template", {
     /**
      * Ajustes de página para el export PDF. Por defecto reproducen el
      * comportamiento histórico (carta, vertical, 10mm, header y pie repetidos).
-     * No forman parte del historial de deshacer (solo se serializa el body).
+     * No forman parte del historial de deshacer.
      */
     page: {
       format: "letter" as "letter" | "a4" | "legal" | "oficio",
@@ -120,8 +120,15 @@ export const templateStore = defineStore("template", {
     },
   },
   actions: {
+    /** {@link https://pinia.esm.co/state.html#persisted-state} */
+    loadSnapshot(snapshot: string) {
+      const snap = JSON.parse(snapshot);
+      this.schema = snap.schema ?? this.schema;
+      this.header = snap.header ?? this.header;
+      this.footer = snap.footer ?? this.footer;
+    },
     pushHistory() {
-      this.history.push(JSON.stringify(this.schema));
+      this.history.push(JSON.stringify({ schema: this.schema, header: this.header, footer: this.footer }));
       this.redoStack = [];
       if (this.history.length > 50) this.history.shift();
     },
@@ -130,14 +137,14 @@ export const templateStore = defineStore("template", {
       // entradas para poder volver atrás (con una sola no hay estado previo).
       if (this.history.length < 2) return;
       this.redoStack.push(this.history.pop()!);
-      this.schema = JSON.parse(this.history[this.history.length - 1]);
+      this.loadSnapshot(this.history[this.history.length - 1]);
       this.renderPreview();
       this.updateSchemaDisplay();
     },
     redo() {
       if (!this.redoStack.length) return;
       this.history.push(this.redoStack.pop()!);
-      this.schema = JSON.parse(this.history[this.history.length - 1]);
+      this.loadSnapshot(this.history[this.history.length - 1]);
       this.renderPreview();
       this.updateSchemaDisplay();
     },
@@ -305,14 +312,14 @@ export const templateStore = defineStore("template", {
     },
     /**
      * Carga una plantilla precreada reemplazando las tres zonas, los datos y el
-     * CSS. El cuerpo actual queda en el historial (deshacer), pero cabecera, pie
-     * y datos no: por eso la galería pide confirmación antes.
+     * CSS. El cuerpo, la cabecera y el pie quedan en el historial (deshacer), pero
+     * los datos y el CSS no: por eso la galería pide confirmación antes.
      * `pushHistory` va después de mutar, igual que en `onDrop`/`deleteElementById`.
      */
     loadTemplate(doc: TemplateDoc) {
       // Snapshot del lienzo anterior: sin él, cargar una plantilla sobre un
       // lienzo vacío dejaría la deshacer sin estado previo al que volver.
-      const previous = JSON.stringify(this.schema);
+      const previous = JSON.stringify({ schema: this.schema, header: this.header, footer: this.footer });
       if (this.history[this.history.length - 1] !== previous) {
         this.history.push(previous);
         if (this.history.length > 50) this.history.shift();

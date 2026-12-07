@@ -110,7 +110,7 @@
       },
       "confirm": {
         "title": "Replace the content?",
-        "message": "The template will replace the body, header, footer and data. Only the body can be undone.",
+        "message": "The template will replace the body, header, footer and data. Body, header and footer can be undone.",
         "cancel": "Cancel",
         "accept": "Load template"
       }
@@ -256,7 +256,7 @@
       "loading": "Loading…",
       "saved": "Template saved to {path}",
       "loaded": "Template loaded",
-      "confirmReplace": "Replace current content? Only the body can be undone.",
+      "confirmReplace": "Replace current content? Body, header and footer can be undone.",
       "errorSave": "Could not save template: {message}",
       "errorLoad": "Could not load template: {message}"
     }
